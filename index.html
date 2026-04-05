@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ahmed Aladawi | SRM e-Portfolio | University of Essex Online</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Source+Serif+4:ital,wght@0,300;0,400;0,600;1,300&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --navy: #0d1b2a;
+    --navy-mid: #1b2d42;
+    --gold: #c9a84c;
+    --gold-light: #e8c97a;
+    --cream: #f5f0e8;
+    --cream-dark: #ede5d4;
+    --text: #1a1a2e;
+    --text-muted: #5a6470;
+    --white: #ffffff;
+    --accent: #2e6da4;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { font-family: 'Source Serif 4', Georgia, serif; background: var(--cream); color: var(--text); line-height: 1.7; overflow-x: hidden; }
+  header { background: var(--navy); color: var(--white); padding: 0; position: relative; overflow: hidden; }
+  .header-inner { position: relative; z-index: 1; max-width: 960px; margin: 0 auto; padding: 64px 40px 56px; }
+  .header-badge { display: inline-flex; align-items: center; gap: 8px; background: rgba(201,168,76,0.15); border: 1px solid rgba(201,168,76,0.3); color: var(--gold-light); font-family: 'JetBrains Mono', monospace; font-size: 0.72rem; letter-spacing: 0.12em; text-transform: uppercase; padding: 6px 14px; border-radius: 2px; margin-bottom: 28px; }
+  h1 { font-family: 'Playfair Display', serif; font-size: clamp(2rem, 5vw, 3.2rem); font-weight: 700; line-height: 1.15; margin-bottom: 8px; }
+  .header-subtitle { font-style: italic; font-size: 1.15rem; color: rgba(255,255,255,0.6); margin-bottom: 36px; }
+  .header-meta { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 20px; padding-top: 36px; border-top: 1px solid rgba(201,168,76,0.2); }
+  .meta-item label { display: block; font-family: 'JetBrains Mono', monospace; font-size: 0.65rem; letter-spacing: 0.15em; text-transform: uppercase; color: var(--gold); margin-bottom: 4px; }
+  .meta-item span { font-size: 0.92rem; color: rgba(255,255,255,0.85); }
+  nav { background: var(--navy-mid); border-bottom: 1px solid rgba(201,168,76,0.15); position: sticky; top: 0; z-index: 100; }
+  .nav-inner { max-width: 960px; margin: 0 auto; padding: 0 40px; display: flex; overflow-x: auto; }
+  .nav-inner a { color: rgba(255,255,255,0.55); text-decoration: none; font-family: 'JetBrains Mono', monospace; font-size: 0.7rem; letter-spacing: 0.1em; text-transform: uppercase; padding: 14px 18px; border-bottom: 2px solid transparent; transition: all 0.2s; white-space: nowrap; }
+  .nav-inner a:hover { color: var(--gold-light); border-bottom-color: var(--gold); }
+  main { max-width: 960px; margin: 0 auto; padding: 0 40px 80px; }
+  section { margin-top: 64px; }
+  .section-header { display: flex; align-items: baseline; gap: 16px; margin-bottom: 36px; padding-bottom: 16px; border-bottom: 1px solid var(--cream-dark); }
+  .section-num { font-family: 'JetBrains Mono', monospace; font-size: 0.7rem; color: var(--gold); letter-spacing: 0.1em; }
+  .section-header h2 { font-family: 'Playfair Display', serif; font-size: 1.6rem; font-weight: 600; color: var(--navy); }
+  .intro-block { background: var(--navy); color: var(--white); padding: 40px 44px; border-left: 4px solid var(--gold); margin-top: 48px; }
+  .intro-block p { font-size: 1.05rem; line-height: 1.8; color: rgba(255,255,255,0.82); margin-bottom: 16px; }
+  .framework-tags { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 20px; }
+  .tag { background: rgba(201,168,76,0.15); border: 1px solid rgba(201,168,76,0.3); color: var(--gold-light); font-family: 'JetBrains Mono', monospace; font-size: 0.65rem; padding: 4px 10px; border-radius: 2px; }
+  .units-grid { display: grid; gap: 20px; }
+  .unit-card { background: var(--white); border: 1px solid var(--cream-dark); border-left: 3px solid var(--gold); padding: 28px 32px; transition: box-shadow 0.2s; }
+  .unit-card:hover { box-shadow: 0 4px 24px rgba(13,27,42,0.08); }
+  .unit-header { display: flex; align-items: flex-start; gap: 16px; margin-bottom: 14px; }
+  .unit-num { background: var(--navy); color: var(--gold); font-family: 'JetBrains Mono', monospace; font-size: 0.65rem; padding: 4px 10px; flex-shrink: 0; margin-top: 3px; }
+  .unit-title { font-family: 'Playfair Display', serif; font-size: 1.05rem; font-weight: 600; color: var(--navy); }
+  .unit-artefact { font-family: 'JetBrains Mono', monospace; font-size: 0.68rem; color: var(--gold); text-transform: uppercase; margin-bottom: 10px; }
+  .unit-card p { font-size: 0.93rem; color: var(--text-muted); line-height: 1.7; }
+  .table-wrapper { overflow-x: auto; margin: 24px 0; }
+  table { width: 100%; border-collapse: collapse; font-size: 0.85rem; background: var(--white); }
+  thead { background: var(--navy); color: var(--white); }
+  thead th { padding: 12px 16px; text-align: left; font-family: 'JetBrains Mono', monospace; font-size: 0.65rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--gold-light); }
+  tbody tr { border-bottom: 1px solid var(--cream-dark); }
+  tbody tr:hover { background: rgba(201,168,76,0.04); }
+  tbody td { padding: 11px 16px; vertical-align: top; line-height: 1.5; }
+  .risk-critical { color: #c0392b; font-weight: 600; }
+  .risk-high { color: #e67e22; font-weight: 600; }
+  .risk-medium { color: #27ae60; font-weight: 600; }
+  .score-badge { display: inline-block; background: var(--navy); color: var(--gold); font-family: 'JetBrains Mono', monospace; font-size: 0.8rem; padding: 2px 8px; border-radius: 2px; }
+  .contribution-block { background: var(--white); border: 1px solid var(--cream-dark); padding: 28px 32px; margin-bottom: 20px; }
+  .contribution-block h3 { font-family: 'Playfair Display', serif; font-size: 1.05rem; color: var(--navy); margin-bottom: 12px; display: flex; align-items: center; gap: 12px; }
+  .contribution-block h3::before { content: ''; width: 20px; height: 2px; background: var(--gold); flex-shrink: 0; }
+  .contribution-block p { font-size: 0.93rem; color: var(--text-muted); line-height: 1.75; }
+  .evidence-note { margin-top: 12px; font-family: 'JetBrains Mono', monospace; font-size: 0.65rem; color: var(--accent); }
+  .eval-exceeded { color: #1a7a4a; font-weight: 600; font-size: 0.8rem; }
+  .eval-sig-exceeded { color: #0d5c34; font-weight: 700; font-size: 0.8rem; }
+  .reflection-section { background: var(--navy); color: var(--white); padding: 48px 44px; margin-top: 64px; }
+  .reflection-section h2 { color: var(--white); }
+  .reflection-section .section-header { border-bottom-color: rgba(201,168,76,0.2); }
+  .reflection-part { margin-bottom: 40px; }
+  .reflection-label { font-family: 'JetBrains Mono', monospace; font-size: 0.68rem; letter-spacing: 0.15em; text-transform: uppercase; color: var(--gold); margin-bottom: 16px; }
+  .reflection-part p { font-size: 0.97rem; line-height: 1.85; color: rgba(255,255,255,0.78); margin-bottom: 16px; }
+  .commitments-grid { display: grid; gap: 16px; margin-top: 24px; }
+  .commitment-item { background: rgba(201,168,76,0.08); border: 1px solid rgba(201,168,76,0.2); padding: 20px 24px; display: flex; gap: 16px; }
+  .commitment-num { font-family: 'JetBrains Mono', monospace; font-size: 1.2rem; color: var(--gold); flex-shrink: 0; }
+  .commitment-item p { margin: 0; font-size: 0.92rem; }
+  .references-list { background: var(--white); border: 1px solid var(--cream-dark); padding: 32px; }
+  .references-list p { font-size: 0.85rem; color: var(--text-muted); line-height: 1.7; padding: 8px 0; border-bottom: 1px solid var(--cream-dark); }
+  footer { background: var(--navy); color: rgba(255,255,255,0.4); text-align: center; padding: 28px 40px; font-family: 'JetBrains Mono', monospace; font-size: 0.65rem; margin-top: 80px; }
+  footer span { color: var(--gold); }
+</style>
+</head>
+<body>
+<header>
+  <div class="header-inner">
+    <div class="header-badge">SRM_PCOM7E · University of Essex Online · April 2026</div>
+    <h1>Security &amp; Risk Management<br>e-Portfolio</h1>
+    <p class="header-subtitle">End of Module Assessment — Unit 12</p>
+    <div class="header-meta">
+      <div class="meta-item"><label>Student</label><span>Ahmed Saeed Aladawi</span></div>
+      <div class="meta-item"><label>Student ID</label><span>36773</span></div>
+      <div class="meta-item"><label>Module</label><span>SRM_PCOM7E</span></div>
+      <div class="meta-item"><label>Reflection Word Count</label><span>~1,000 words</span></div>
+    </div>
+  </div>
+</header>
+<nav>
+  <div class="nav-inner">
+    <a href="#introduction">Introduction</a>
+    <a href="#artefacts">Artefacts</a>
+    <a href="#contributions">Contributions</a>
+    <a href="#evaluation">Evaluation</a>
+    <a href="#reflection">Reflection</a>
+    <a href="#references">References</a>
+  </div>
+</nav>
+<main>
+  <section id="introduction">
+    <div class="section-header"><span class="section-num">01 —</span><h2>Introduction</h2></div>
+    <div class="intro-block">
+      <p>This e-portfolio presents a critically structured account of my intellectual and professional development throughout the Security and Risk Management (SRM) module. It integrates applied artefacts from each unit, documented collaborative outputs, and a critical reflective analysis structured using Rolfe et al.'s (2001) What–So What–Now What framework.</p>
+      <p>A central and recurring theme across all sections is the transition from technical risk identification to strategic risk governance. This evolution reflects engagement with internationally recognised frameworks and aligns with the emerging consensus in the academic literature that risk management is not a technical sub-discipline but a core component of organisational resilience and executive decision-making (Aven, 2016; NIST, 2024).</p>
+      <div class="framework-tags">
+        <span class="tag">ISO 31000:2018</span><span class="tag">ISO/IEC 27005:2022</span><span class="tag">NIST CSF 2.0</span><span class="tag">ISO 22301:2019</span><span class="tag">NIST SP 800-207</span><span class="tag">PCI-DSS v4.0</span><span class="tag">GDPR</span><span class="tag">FAIR Model</span>
+      </div>
+    </div>
+  </section>
+  <section id="artefacts">
+    <div class="section-header"><span class="section-num">02 —</span><h2>Module Artefacts by Unit</h2></div>
+    <div class="units-grid">
+      <div class="unit-card"><div class="unit-header"><span class="unit-num">UNIT 01</span><div class="unit-title">Foundations of Security and Risk Management</div></div><div class="unit-artefact">▸ Collaborative Discussion Post — 'Definitional Boundaries of SRM'</div><p>I authored an initial discussion post interrogating the definitional boundaries between Information Security and Cybersecurity, drawing on Whitman and Mattord (2021) and the NIST Cybersecurity Framework (NIST, 2024). I challenged the prevailing tendency to conflate the two disciplines and argued that the scope of SRM must encompass physical, procedural, and human-behavioural dimensions. This iterative, peer-mediated process exemplifies the epistemological value of collaborative academic discourse (Vygotsky, 1978).</p></div>
+      <div class="unit-card"><div class="unit-header"><span class="unit-num">UNIT 02</span><div class="unit-title">Threat Modelling</div></div><div class="unit-artefact">▸ STRIDE-based Threat Model with Data Flow Diagram</div><p>I produced a structured threat model for ShopSecure Ltd using the STRIDE methodology (Shostack, 2014), mapping six threat categories across a four-component DFD and identifying 14 distinct threat scenarios. A critical reflection revealed STRIDE's limitations in capturing supply-chain threats, addressed in Unit 11 by supplementing with kill-chain analysis.</p></div>
+      <div class="unit-card"><div class="unit-header"><span class="unit-num">UNIT 03</span><div class="unit-title">Risk Assessment Methodologies</div></div><div class="unit-artefact">▸ Comparative Analysis — OCTAVE-S vs. ISO/IEC 27005:2022</div><p>A 650-word analytical essay compared OCTAVE-S (Alberts and Dorofee, 2003) with ISO/IEC 27005:2022 for an SME context, arguing that methodological selection must be context-sensitive rather than prestige-driven. Tutor feedback endorsed the comparative analysis and recommended deeper engagement with empirical literature on SME security maturity.</p></div>
+      <div class="unit-card"><div class="unit-header"><span class="unit-num">UNIT 04</span><div class="unit-title">Security Standards and Compliance</div></div><div class="unit-artefact">▸ Compliance Mapping Worksheet — GDPR, ISO 27001:2022, PCI-DSS v4.0</div><p>I developed a compliance mapping worksheet aligning ShopSecure Ltd's data processing activities with GDPR (European Parliament, 2016), ISO/IEC 27001:2022 Annex A, and PCI-DSS v4.0, reframing GDPR as a business-critical risk domain with potential fines of up to 4% of global annual turnover.</p></div>
+      <div class="unit-card"><div class="unit-header"><span class="unit-num">UNIT 05</span><div class="unit-title">Quantitative Risk Analysis</div></div><div class="unit-artefact">▸ FAIR Model Analysis — SQL Injection Threat Vector</div><p>Using the FAIR model (Jones and Freund, 2015), I estimated LEF at 0.3 events/annum and PLM at £600,000, deriving an ALE of £180,000. This provided a defensible business case for a £22,000/annum WAF investment yielding positive ROSI within the first year.</p></div>
+      <div class="unit-card"><div class="unit-header"><span class="unit-num">UNIT 06</span><div class="unit-title">Interim Status Document</div></div><div class="unit-artefact">▸ Group Risk Assessment Status Document (v1.0)</div><p>The team submitted an interim status document defining scope (four system components), methodology (ISO 27005 qualitative 3×3 matrix), and a draft risk register of 18 threats. Limitations including absent risk ownership and quantitative scoring were systematically addressed in the final submission evaluated in Section 4.</p></div>
+      <div class="unit-card"><div class="unit-header"><span class="unit-num">UNIT 07</span><div class="unit-title">Security Architecture</div></div><div class="unit-artefact">▸ Defence-in-Depth Architecture Diagram with Zero Trust Overlay</div><p>I designed a layered security architecture applying Defence-in-Depth (NCSC, 2021) and Zero Trust Architecture principles from NIST SP 800-207 (NIST, 2020), incorporating network micro-segmentation, DMZ, continuous identity verification, least-privilege access, and EDR.</p></div>
+      <div class="unit-card"><div class="unit-header"><span class="unit-num">UNIT 08</span><div class="unit-title">Business Continuity and Disaster Recovery</div></div><div class="unit-artefact">▸ Business Impact Analysis (BIA)</div><p>I completed a BIA establishing MTD, RTO, and RPO for ShopSecure Ltd's critical functions. Payment processing was identified as most critical with MTD of four hours and RPO of fifteen minutes, necessitating hot-standby database replication aligned with ISO 22301:2019.</p></div>
+      <div class="unit-card"><div class="unit-header"><span class="unit-num">UNIT 09</span><div class="unit-title">Legal, Ethical, and Social Issues</div></div><div class="unit-artefact">▸ Wiki Contribution — 'Ethical Tensions in Employee Security Monitoring'</div><p>I examined ethical tensions in employee behavioural monitoring using Floridi's (2014) information ethics framework and the UK Regulation of Investigatory Powers Act 2000, arguing that covert monitoring damages psychological safety and the reporting culture upon which insider threat detection depends (Edmondson, 1999).</p></div>
+      <div class="unit-card"><div class="unit-header"><span class="unit-num">UNIT 10</span><div class="unit-title">Incident Response</div></div><div class="unit-artefact">▸ Incident Response Playbook — Ransomware Scenario</div><p>I developed a structured IR Playbook aligned with NIST SP 800-61r2 (NIST, 2012), addressing all five phases and incorporating GDPR Article 33 (72-hour notification) and Article 34 legal decision logic, including law enforcement engagement — a frequently mishandled dimension of ransomware response.</p></div>
+      <div class="unit-card"><div class="unit-header"><span class="unit-num">UNIT 11</span><div class="unit-title">Final Group Project</div></div><div class="unit-artefact">▸ Final Security Risk Assessment Report — ShopSecure Ltd</div><p>The team delivered a comprehensive report expanding scope to eight system components, adopting a semi-quantitative 5×5 risk matrix, and providing a prioritised mitigation roadmap with ROSI calculations, compliance mappings, and an executive summary accessible to a non-technical board audience.</p></div>
+    </div>
+  </section>
+  <section id="contributions">
+    <div class="section-header"><span class="section-num">03 —</span><h2>Individual Contributions to Group Projects</h2></div>
+    <div class="contribution-block"><h3>3.1 Project Governance and Leadership</h3><p>I assumed the role of Project Lead for the initial four-week sprint, organising and chairing three of the six structured team meetings and introducing a Kanban-based task management system using GitHub Issues. This governance structure materially reduced coordination overhead and ensured accountability throughout the project lifecycle.</p><div class="evidence-note">▸ Evidence: GitHub Issues board and meeting minutes (Weeks 1, 2, 4)</div></div>
+    <div class="contribution-block"><h3>3.2 Threat Modelling and Risk Register</h3><p>I led the threat modelling exercise, expanding STRIDE to eight system components and supplementing with kill-chain analysis for the three highest-priority threats, informed by NCSC (2024) and ENISA Threat Landscape 2024.</p>
+      <div class="table-wrapper"><table><thead><tr><th>Threat Vector</th><th>Asset at Risk</th><th>L</th><th>I</th><th>Score</th><th>Rating</th><th>Primary Mitigation</th></tr></thead><tbody>
+        <tr><td><strong>SQL Injection</strong></td><td>Customer DB / PII</td><td>4</td><td>4</td><td><span class="score-badge">16</span></td><td class="risk-critical">Critical</td><td>WAF + parameterised queries + DAST</td></tr>
+        <tr><td><strong>Ransomware</strong></td><td>File servers &amp; backups</td><td>3</td><td>5</td><td><span class="score-badge">15</span></td><td class="risk-critical">Critical</td><td>Immutable backups + EDR + offline DR</td></tr>
+        <tr><td><strong>Phishing / BEC</strong></td><td>Employee credentials</td><td>4</td><td>3</td><td><span class="score-badge">12</span></td><td class="risk-high">High</td><td>MFA (FIDO2) + phishing-resistant gateway</td></tr>
+        <tr><td><strong>DDoS</strong></td><td>Web storefront</td><td>3</td><td>4</td><td><span class="score-badge">12</span></td><td class="risk-high">High</td><td>CDN scrubbing + rate-limiting + ISP SLA</td></tr>
+        <tr><td><strong>Third-party API breach</strong></td><td>Payment processor</td><td>3</td><td>4</td><td><span class="score-badge">12</span></td><td class="risk-high">High</td><td>Vendor due diligence + contractual SLAs</td></tr>
+        <tr><td><strong>Insider Threat</strong></td><td>CRM / cardholder data</td><td>2</td><td>5</td><td><span class="score-badge">10</span></td><td class="risk-high">High</td><td>RBAC + DLP + UEBA + access reviews</td></tr>
+        <tr><td><strong>Misconfigured Cloud</strong></td><td>S3 / blob storage</td><td>3</td><td>3</td><td><span class="score-badge">9</span></td><td class="risk-medium">Medium</td><td>CSPM tooling + IaC policy-as-code</td></tr>
+        <tr><td><strong>Legacy System Exploit</strong></td><td>On-prem ERP (unpatched)</td><td>2</td><td>4</td><td><span class="score-badge">8</span></td><td class="risk-medium">Medium</td><td>Compensating controls + virtual patching</td></tr>
+      </tbody></table></div>
+      <p style="font-size:0.75rem;color:var(--text-muted);margin-top:8px;font-style:italic;">Table 1: ShopSecure Ltd Risk Register — Top 8 Threats (ISO/IEC 27005:2022)</p>
+    </div>
+    <div class="contribution-block"><h3>3.3 Framework Interoperability Mapping</h3><p>I developed a cross-framework interoperability map aligning controls with NIST CSF 2.0 (including the new Govern function), ISO 27001:2022 Annex A, ISO 22301, GDPR, and PCI-DSS v4.0.</p>
+      <div class="table-wrapper"><table><thead><tr><th>CSF 2.0 Function</th><th>Controls / Outputs Mapped</th><th>Governing Standard</th></tr></thead><tbody>
+        <tr><td><strong>Identify</strong></td><td>Asset inventory; STRIDE threat modelling; risk register</td><td>ISO 27005:2022 §8; ISO 27001 Annex A.5</td></tr>
+        <tr><td><strong>Protect</strong></td><td>WAF, MFA (FIDO2), RBAC, encryption; Zero Trust micro-segmentation</td><td>ISO 27001 A.8; PCI-DSS Req. 6,7,8</td></tr>
+        <tr><td><strong>Detect</strong></td><td>SIEM + EDR + UEBA; anomaly alerting; CSPM</td><td>NIST SP 800-137; ISO 27035</td></tr>
+        <tr><td><strong>Respond</strong></td><td>IR Playbook (NIST SP 800-61r2); GDPR Art. 33 notification</td><td>GDPR Art.33–34; ISO 27035</td></tr>
+        <tr><td><strong>Recover</strong></td><td>Immutable backups; hot-standby DB replication; BCP quarterly</td><td>ISO 22301; PCI-DSS Req. 12.10</td></tr>
+        <tr><td><strong>Govern ★</strong></td><td>Risk appetite statement; risk ownership matrix; board reporting</td><td>ISO 31000:2018; NIST CSF 2.0 GV</td></tr>
+      </tbody></table></div>
+      <p style="font-size:0.75rem;color:var(--text-muted);margin-top:8px;font-style:italic;">Table 2: NIST CSF 2.0 Mapping (★ Govern introduced in NIST CSF 2.0, 2024)</p>
+    </div>
+    <div class="contribution-block"><h3>3.4 FAIR Quantitative Analysis</h3><p>I extended the Unit 5 FAIR analysis to three additional threat vectors (ransomware, DDoS, third-party API breach), producing ROSI calculations forming the financial justification section of the executive summary.</p></div>
+    <div class="contribution-block"><h3>3.5 Compliance, Peer Review, and Quality Assurance</h3><p>I authored the compliance cross-reference appendix, reviewed two team members' sections identifying scoring inconsistencies and terminology gaps, and conducted a final structural proofread of the complete report.</p><div class="evidence-note">▸ Evidence: GitHub pull requests and review comments</div></div>
+  </section>
+  <section id="evaluation">
+    <div class="section-header"><span class="section-num">04 —</span><h2>Evaluation: Final Project vs. Status Document</h2></div>
+    <div class="table-wrapper"><table><thead><tr><th>Dimension</th><th>Unit 6 Status (Planned)</th><th>Unit 11 Final (Delivered)</th><th>Outcome</th></tr></thead><tbody>
+      <tr><td><strong>Scope</strong></td><td>4 system components; basic asset inventory</td><td>8 components incl. legacy ERP &amp; cloud; full DFD</td><td class="eval-sig-exceeded">Significantly Exceeded</td></tr>
+      <tr><td><strong>Risk Methodology</strong></td><td>Qualitative 3×3; ISO 27005 (partial)</td><td>Semi-quantitative 5×5; ISO 27005 + NIST CSF 2.0 + FAIR</td><td class="eval-sig-exceeded">Significantly Exceeded</td></tr>
+      <tr><td><strong>Threat Modelling</strong></td><td>STRIDE applied to 4 flows</td><td>STRIDE expanded + kill-chain analysis</td><td class="eval-exceeded">Exceeded</td></tr>
+      <tr><td><strong>Compliance</strong></td><td>GDPR noted as background</td><td>GDPR + ISO 27001:2022 + PCI-DSS v4.0 cross-referenced</td><td class="eval-exceeded">Exceeded</td></tr>
+      <tr><td><strong>Governance</strong></td><td>No risk owner; no risk appetite</td><td>Risk ownership matrix; risk appetite thresholds defined</td><td class="eval-exceeded">Exceeded</td></tr>
+      <tr><td><strong>Mitigation Depth</strong></td><td>Generic controls (firewall, antivirus)</td><td>Layered: WAF, EDR, MFA (FIDO2), DLP, CSPM, immutable backups</td><td class="eval-sig-exceeded">Significantly Exceeded</td></tr>
+      <tr><td><strong>Documentation</strong></td><td>18 threats, no owners</td><td>32 threats; owner, review date, residual risk logged</td><td class="eval-exceeded">Exceeded</td></tr>
+      <tr><td><strong>Collaboration</strong></td><td>2 meetings; informal allocation</td><td>6 structured meetings; GitHub Kanban; peer-review documented</td><td class="eval-exceeded">Exceeded</td></tr>
+    </tbody></table></div>
+    <p style="font-size:0.75rem;color:var(--text-muted);margin-top:8px;font-style:italic;">Table 3: Comparative Evaluation — Unit 6 Status Document vs. Unit 11 Final Report</p>
+    <div class="contribution-block" style="margin-top:24px;"><h3>4.1 Variance Analysis</h3><p>The most consequential deviation was the mid-project discovery of an undisclosed legacy ERP system during a Week 8 stakeholder interview, necessitating scope revision. The team's response — transparent client communication, formal scope change documentation, and timeline renegotiation — reflected mature project governance. The introduction of the NIST CSF 2.0 Govern function was the single most significant conceptual upgrade, producing a risk governance architecture rather than merely a risk register.</p></div>
+  </section>
+  <section id="reflection" class="reflection-section">
+    <div class="section-header"><span class="section-num" style="color:var(--gold);">05 —</span><h2>Critical Reflection</h2></div>
+    <p style="font-family:'JetBrains Mono',monospace;font-size:0.68rem;color:rgba(255,255,255,0.4);letter-spacing:0.1em;margin-bottom:36px;">ROLFE ET AL. (2001) — WHAT / SO WHAT / NOW WHAT · ~1,000 WORDS</p>
+    <div class="reflection-part">
+      <div class="reflection-label">5.1 — What: Describing the Experience</div>
+      <p>Entering this module, I possessed a practitioner's confident but theoretically unexamined familiarity with cybersecurity concepts. The module systematically disrupted that confidence. From the opening unit, the requirement to situate technical decisions within theoretical frameworks exposed significant gaps in my analytical repertoire.</p>
+      <p>The most formative experience was the group project. Working within a four-person team required not only technical competence but the capacity to negotiate methodological disagreements, manage scope volatility, and maintain collaborative relationships under deadline pressure. The mid-project discovery of the undisclosed legacy ERP system was the module's defining critical incident — forcing the team to confront the gap between planned and actual risk scope.</p>
+      <p>I advocated for full transparency with the client and formal scope change documentation, a position not immediately shared by all team members. The experience of building consensus around an uncomfortable decision — rather than imposing a technically correct solution — constitutes the most significant developmental moment of the module.</p>
+    </div>
+    <div class="reflection-part">
+      <div class="reflection-label">5.2 — So What: Critical Analysis of Significance</div>
+      <p>The most significant intellectual development was the reconceptualisation of risk itself. Engagement with ISO 31000:2018, the FAIR model (Jones and Freund, 2015), and Kahneman's (2011) analysis of cognitive bias fundamentally restructured my understanding. Risk, I came to recognise, is as much a social, cognitive, and organisational construct as a technical reality.</p>
+      <p>Kahneman's distinction between System 1 and System 2 thinking has direct implications for risk assessment. Security professionals habitually rely on heuristic judgements susceptible to availability bias, anchoring, and overconfidence (Kahneman, 2011). This insight transformed my approach to the risk register: I insisted on explicit scoring rationale for each likelihood and impact assignment rather than trusting intuitive classifications.</p>
+      <p>The collaborative dynamics produced equally significant learning. Reflection drawing on Tuckman's (1965) model helped me recognise that methodological conflict was not a problem to eliminate but a 'Storming' phase necessary for genuine consensus. I deliberately shifted to a facilitative mode, and the resulting discussion produced a more rigorous scoring model than either initial position had proposed.</p>
+      <p>The ethical dimensions were the most personally resonant. Floridi's (2014) framing of privacy as an enabling condition for individual autonomy fundamentally reoriented my professional perspective: covert monitoring may be legally permissible but strategically counterproductive, damaging the psychological safety upon which insider threat detection depends (Edmondson, 1999).</p>
+    </div>
+    <div class="reflection-part">
+      <div class="reflection-label">5.3 — Now What: Professional Commitments</div>
+      <div class="commitments-grid">
+        <div class="commitment-item"><div class="commitment-num">01</div><p>Pursue the <strong>CRISC certification</strong>. The module's grounding in risk frameworks, quantitative analysis, and governance architecture aligns directly with the CRISC domain structure (ISACA, 2024), providing a stronger foundation than the technical preparation characterising most candidates.</p></div>
+        <div class="commitment-item"><div class="commitment-num">02</div><p>Introduce <strong>FAIR-based quantitative risk analysis</strong> into my professional context, where decisions are currently based on qualitative consensus. The ROSI methodology provides a decision language that executive stakeholders respond to, aligning security investment with organisational financial governance.</p></div>
+        <div class="commitment-item"><div class="commitment-num">03</div><p>Develop explicit <strong>ethical frameworks</strong> for professional security decisions, drawing on Floridi's (2014) information ethics as an analytical scaffold for monitoring, disclosure, and incident response decisions.</p></div>
+      </div>
+      <p style="margin-top:28px;color:rgba(255,255,255,0.78);">The most significant transformation this module has produced is not a set of technical skills but a reconstituted professional identity. I no longer regard myself primarily as an IT practitioner who applies security controls; I am developing into a security risk professional who operates at the intersection of technical, organisational, strategic, and ethical domains — understanding that the most important risk management decisions are governance decisions, not technical ones.</p>
+    </div>
+  </section>
+  <section id="references">
+    <div class="section-header"><span class="section-num">06 —</span><h2>References</h2></div>
+    <div class="references-list">
+      <p>Alberts, C. and Dorofee, A. (2003) <em>Managing Information Security Risks: The OCTAVE Approach.</em> Boston: Addison-Wesley.</p>
+      <p>Anderson, L.W. and Krathwohl, D.R. (eds.) (2001) <em>A Taxonomy for Learning, Teaching, and Assessing.</em> New York: Longman.</p>
+      <p>Aven, T. (2016) 'Risk assessment and risk management', <em>European Journal of Operational Research,</em> 253(1), pp. 1–13.</p>
+      <p>Cichonski, P. et al. (2012) <em>NIST SP 800-61 Revision 2.</em> Gaithersburg, MD: NIST.</p>
+      <p>Edmondson, A.C. (1999) 'Psychological Safety and Learning Behavior in Work Teams', <em>Administrative Science Quarterly,</em> 44(2), pp. 350–383.</p>
+      <p>ENISA (2024) <em>ENISA Threat Landscape 2024.</em> Available at: https://www.enisa.europa.eu/publications/enisa-threat-landscape-2024 (Accessed: 15 March 2026).</p>
+      <p>European Parliament (2016) <em>General Data Protection Regulation (EU) 2016/679.</em> Official Journal of the European Union.</p>
+      <p>Floridi, L. (2014) <em>The Fourth Revolution.</em> Oxford: Oxford University Press.</p>
+      <p>ISACA (2024) <em>CRISC Review Manual.</em> Schaumburg, IL: ISACA.</p>
+      <p>ISO (2018) <em>ISO 31000:2018 Risk Management — Guidelines.</em> Geneva: ISO.</p>
+      <p>ISO (2019) <em>ISO 22301:2019 Business Continuity Management Systems.</em> Geneva: ISO.</p>
+      <p>ISO (2022) <em>ISO/IEC 27001:2022 Information Security Management Systems.</em> Geneva: ISO.</p>
+      <p>ISO (2022) <em>ISO/IEC 27005:2022 Guidance on Managing Information Security Risks.</em> Geneva: ISO.</p>
+      <p>Jones, J. and Freund, J. (2015) <em>Measuring and Managing Information Risk: A FAIR Approach.</em> Waltham, MA: Butterworth-Heinemann.</p>
+      <p>Kahneman, D. (2011) <em>Thinking, Fast and Slow.</em> London: Allen Lane.</p>
+      <p>NCSC (2021) <em>Defence in Depth.</em> London: NCSC. Available at: https://www.ncsc.gov.uk/collection/device-security-guidance/principles/defence-in-depth (Accessed: 10 March 2026).</p>
+      <p>NCSC (2024) <em>Annual Review 2024.</em> London: NCSC. Available at: https://www.ncsc.gov.uk/annual-review/2024 (Accessed: 18 March 2026).</p>
+      <p>NIST (2020) <em>Zero Trust Architecture. NIST SP 800-207.</em> Gaithersburg, MD: NIST.</p>
+      <p>NIST (2024) <em>The NIST Cybersecurity Framework (CSF) 2.0.</em> Gaithersburg, MD: NIST.</p>
+      <p>PCI Security Standards Council (2022) <em>PCI DSS Quick Reference Guide Version 4.0.</em> Wakefield, MA: PCI SSC.</p>
+      <p>Rolfe, G., Freshwater, D. and Jasper, M. (2001) <em>Critical Reflection in Nursing and the Helping Professions.</em> Basingstoke: Palgrave Macmillan.</p>
+      <p>Shostack, A. (2014) <em>Threat Modeling: Designing for Security.</em> Indianapolis: Wiley.</p>
+      <p>Tuckman, B.W. (1965) 'Developmental Sequence in Small Groups', <em>Psychological Bulletin,</em> 63(6), pp. 384–399.</p>
+      <p>UK Government (2000) <em>Regulation of Investigatory Powers Act 2000.</em> London: The Stationery Office.</p>
+      <p>Vygotsky, L.S. (1978) <em>Mind in Society.</em> Cambridge, MA: Harvard University Press.</p>
+      <p>Whitman, M.E. and Mattord, H.J. (2021) <em>Principles of Information Security.</em> 6th edn. Boston: Cengage Learning.</p>
+    </div>
+  </section>
+</main>
+<footer>
+  <p>SRM_PCOM7E · <span>Ahmed Saeed Aladawi</span> · Student ID: 36773 · University of Essex Online · April 2026</p>
+</footer>
+</body>
+</html>
