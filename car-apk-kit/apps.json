@@ -1,0 +1,20 @@
+{
+  "fdroid": [
+    {"id": "com.aurora.store", "name": "Aurora Store"},
+    {"id": "com.quran.labs.androidquran", "name": "Quran for Android"},
+    {"id": "app.organicmaps", "name": "Organic Maps (offline)"},
+    {"id": "org.schabi.newpipe", "name": "NewPipe"}
+  ],
+  "google_play": [
+    {"id": "com.google.android.apps.maps", "name": "Google Maps"},
+    {"id": "com.waze", "name": "Waze"},
+    {"id": "com.google.android.youtube", "name": "YouTube"},
+    {"id": "com.google.android.apps.youtube.music", "name": "YouTube Music"},
+    {"id": "com.spotify.music", "name": "Spotify"},
+    {"id": "com.anghami", "name": "Anghami"},
+    {"id": "net.mbc.shahid", "name": "Shahid"},
+    {"id": "com.netflix.mediaclient", "name": "Netflix"},
+    {"id": "com.android.chrome", "name": "Chrome"},
+    {"id": "com.google.android.inputmethod.latin", "name": "Gboard"}
+  ]
+}
